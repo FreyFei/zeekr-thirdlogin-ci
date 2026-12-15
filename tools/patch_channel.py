@@ -386,12 +386,15 @@ def _run_apksigner(apksigner: str, apk: Path) -> dict:
         m = re.search(rf"Verified using {tag} scheme[^\n]*:\s*(true|false)", output)
         return bool(m and m.group(1) == "true")
 
-    certs = [
+    # apksigner 0.8 及以前: "Signer #1 certificate SHA-256 digest: ..."
+    # build-tools 37 / apksigner 0.9: "V3.0 Signer: certificate SHA-256 digest: ..."
+    # 这里只锚定 "certificate SHA-256 digest:" 前缀，两种格式都兼容。
+    certs = sorted({
         c.lower().replace(":", "")
         for c in re.findall(
-            r"Signer #\d+ certificate SHA-256 digest:\s*([0-9a-fA-F:]+)", output
+            r"certificate SHA-256 digest:\s*([0-9a-fA-F:]+)", output
         )
-    ]
+    })
     return {
         "returncode": proc.returncode,
         "v1": scheme_true("v1"),
