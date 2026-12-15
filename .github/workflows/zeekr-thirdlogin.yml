@@ -379,8 +379,11 @@ jobs:
           # 独立解析 apksigner --print-certs 的文本，避免只信任 patch JSON。
           with open("work/apksigner-verify.txt", encoding="utf-8", errors="replace") as fh:
               verify_text = fh.read()
+          # apksigner 0.8: "Signer #1 certificate SHA-256 digest: ..."
+          # apksigner 0.9 (build-tools 37): "V3.0 Signer: certificate SHA-256 digest: ..."
+          # 只锚定 "certificate SHA-256 digest:"，兼容两种输出格式。
           standalone_certs = sorted({c.lower() for c in re.findall(
-              r"Signer #\d+ certificate SHA-256 digest:\s*([0-9a-fA-F]{64})", verify_text
+              r"certificate SHA-256 digest:\s*([0-9a-fA-F]{64})", verify_text
           )})
           if standalone_certs != [expected_cert]:
               raise SystemExit(
