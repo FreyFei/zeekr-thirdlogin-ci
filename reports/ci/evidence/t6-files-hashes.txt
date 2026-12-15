@@ -1,0 +1,10 @@
+b00c518942c31ebe8561ca34a83d07ddbaa6829775b87cf64b50857553b9c4e5   24879   547 lines  .github/workflows/zeekr-thirdlogin.yml
+68439b1b3e61bbf9e675f3d002308300d25ccd2d928c217cc9def33e30b2bd26    7290   174 lines  reports/ci/resolve-download.mjs
+9ba167436843b2f8830888f685a282a4e2e57a1a935ab916232657293e1f0aed    3730    91 lines  reports/ci/resolve-download-playwright.mjs
+b3487b2ef7c1b0e3f1f48d0e4ba41607dd3878be5ec157101754300befcb9cb6   29021   739 lines  tools/patch_channel.py
+2adbb1e93a25eb8d435425df29a4c908b722ff1ea02958283f99b784ba791a11    6273    78 lines  README.md
+da973e6e3a06a44201e9cf1eade5b0539585171d743a4a55f4ec97467bd8402c   16217   211 lines  reports/ci/ERRATA.md
+fc5be01953dcb83a7160311ac397f7ec239fa1927e8d3a7cca35cd8c26bff2fb   13036   201 lines  reports/ci/download-discovery.md
+22f8a3ceaaa1858f0b42afa32b02594f96bab8989bf4008d488cfdd529f00916   12645   161 lines  reports/ci/patch-tool.md
+1257c1860c9b5b3809cb34fc8640ab5a130f23e277b4dff8ea96cedb3d73d0da   29655   448 lines  reports/ci/ci-design.md
+cb629ec9da22081f0b150fb8e18e6de7c0f24b9aa354d77a680882cc349ffb55   25277   224 lines  reports/ci/review.md

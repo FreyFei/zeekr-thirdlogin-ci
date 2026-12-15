@@ -1,0 +1,11 @@
+{
+  "input": "out/t1-evidence/apk-5.1.3.apk",
+  "output_path_basename": "com.zeekrlife.mobile-5.1.3-official-channel-third.apk",
+  "output_size": 631428946,
+  "output_sha256": "97a6d992811e88b4ae6ec78be9fff932a51fad1081cfea5dadd3f5ed77a7de29",
+  "matching_t2_baseline": true,
+  "workflow_python_assertion_with_real_apksigner": "PASS",
+  "github_output": "sha256=97a6d992811e88b4ae6ec78be9fff932a51fad1081cfea5dadd3f5ed77a7de29\nsize=631428946\nold_channel=zeekrlife\ncert_sha256=de29a434d033c33b766ecd53147a24271d595a9fd2a2c23dde5b418633c8b5b8\napksigner_version=build-tools-android-15\nverify_summary=v2=true,v3=true,cert_same=true,cert_anchor=matched\n",
+  "wrong_anchor_rejected": "official certificate anchor mismatch: expected=0000000000000000000000000000000000000000000000000000000000000000 input=de29a434d033c33b766ecd53147a24271d595a9fd2a2c23dde5b418633c8b5b8 output=de29a434d033c33b766ecd53147a24271d595a9fd2a2c23dde5b418633c8b5b8",
+  "wrong_anchor_github_output_absent": true
+}

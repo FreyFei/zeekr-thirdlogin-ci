@@ -1,0 +1,18 @@
+PASS id 391: accepted=true expected=true
+PASS id 32 chars: accepted=true expected=true
+PASS id 33 chars: accepted=false expected=false
+PASS id empty: accepted=false expected=false
+PASS id newline injection: accepted=false expected=false
+PASS id CRLF: accepted=false expected=false
+PASS version 5.1.3: accepted=true expected=true
+PASS version newline: accepted=false expected=false
+PASS version unknown: accepted=false expected=false
+PASS url official: accepted=true expected=true
+PASS url http: accepted=false expected=false
+PASS url parent-domain lookalike: accepted=false expected=false
+PASS url other zeekrlife host: accepted=false expected=false
+PASS url query after apk: accepted=false expected=false
+PASS url .zip suffix: accepted=false expected=false
+PASS writeGithubOutputs refuses malicious id before writing
+exit=0
+GITHUB_OUTPUT_EXISTS=False BYTES=0

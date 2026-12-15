@@ -1,0 +1,115 @@
+== t5 local dry-run (workflow logic simulation; no GitHub upload/release) ==
+time_utc: 2026-12-15T14:27:03Z
+host: Windows-10-10.0.19045-SP0; python 3.12.10; node v24.22.1; PyYAML 6.0.3
+
+== A. workflow static check ==
+workflow sha256: b00c518942c31ebe8561ca34a83d07ddbaa6829775b87cf64b50857553b9c4e5
+name: ZEEKR third-login APK
+trigger keys: ['schedule', 'workflow_dispatch']
+cron: ['17 1 * * *']
+workflow_dispatch.channel: default='third' type='string'
+permissions: {'contents': 'write'}
+concurrency: {'group': 'zeekr-thirdlogin-apk', 'cancel-in-progress': False}
+env.CHANNEL: ${{ github.event.inputs.channel || 'third' }}
+job: runs-on=ubuntu-latest timeout-minutes=60
+steps: 12
+  [00] id=None name='Checkout repository' (uses) uses=actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  [01] id=None name='Setup Node.js' (uses) uses=actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+  [02] id='resolve' name='Resolve latest mobile APK' (run)
+  [03] id='resolved' name='Validate resolved version, URL and app id' (run)
+  [04] id='meta' name='Compute release identity and check previous release' (run)
+  [05] id='download' name='Download official APK' (run) if="success() && steps.meta.outputs.skip != 'true'"
+  [06] id='patch' name='Patch Walle channel and verify signatures' (run) if="success() && steps.meta.outputs.skip != 'true'"
+  [07] id=None name='Prepare release notes' (run) if="success() && steps.meta.outputs.skip != 'true'"
+  [08] id='artifact_files' name='Validate artifact inputs' (run) if="success() && steps.meta.outputs.skip != 'true'"
+  [09] id='upload' name='Upload workflow artifact' (uses) uses=actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 if="success() && steps.meta.outputs.skip != 'true'"
+  [10] id='release' name='Create or update GitHub Release' (uses) uses=softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 if="success() && steps.meta.outputs.skip != 'true'"
+  [11] id=None name='Print run summary' (run) if='always()'
+embedded python heredocs: 2
+  heredoc#0 step=patch lines=68 compile=OK
+  heredoc#1 step=None lines=27 compile=OK
+OFFICIAL_CERT_SHA256 anchor: de29a434d033c33b766ecd53147a24271d595a9fd2a2c23dde5b418633c8b5b8
+upload paths (5): ['work/${{ steps.meta.outputs.asset_name }}', 'work/SHA256SUMS.txt', 'work/patch-result.json', 'work/apksigner-verify.txt', 'work/release-notes.md']
+upload with: name='${{ steps.meta.outputs.artifact_name }}', if-no-files-found='error', retention-days=14, compression-level=0, overwrite=True
+artifact_files checks 5 distinct work/ paths: ['work/${ASSET_NAME}', 'work/SHA256SUMS.txt', 'work/apksigner-verify.txt', 'work/patch-result.json', 'work/release-notes.md']
+actions pinned: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1; actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce; actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9; softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5
+
+== B. resolve-download.mjs (real appVersion API) ==
+exit=0
+stdout: {"id":"391","version":"5.1.3","appType":2,"appSource":1,"url":"https://zeekrlife-oss.zeekrlife.com/app/zeekr/release/com.zeekrlife.mobile-zeekrlife-release-v.5.1.3-2026121201-20261212170620.apk","updatedAt":"2026-12-09 13:28:55","createdAt":"2026-12-09 13:28:55","resolvedAt":"2026-12-15T14:27:03.769Z"}
+stderr: 
+GITHUB_OUTPUT lines=3:
+  apk_version=5.1.3
+  apk_url=https://zeekrlife-oss.zeekrlife.com/app/zeekr/release/com.zeekrlife.mobile-zeekrlife-release-v.5.1.3-2026121201-20261212170620.apk
+  app_id=391
+
+== C. patch_channel.py on real 5.1.3 official APK (same command as workflow patch step) ==
+official: apk-5.1.3.apk size=631428950 sha256=d36560d757a8ee771ae5be8e89b4d34e4e4d658c5d3a89f399343cbab7df1c60
+exit=0 elapsed=17.7s
+patched: size=631428946 sha256=97a6d992811e88b4ae6ec78be9fff932a51fad1081cfea5dadd3f5ed77a7de29
+patch-result summary: {"old_channel": "zeekrlife", "channel": "third", "delta": -4, "output_sha256": "97a6d992811e88b4ae6ec78be9fff932a51fad1081cfea5dadd3f5ed77a7de29", "output_size": 631428946}
+verification: {"cert_same": true, "input": {"v1": false, "v2": true, "v3": true, "v3_1": false, "cert_sha256": ["de29a434d033c33b766ecd53147a24271d595a9fd2a2c23dde5b418633c8b5b8"], "verified": true}, "output": {"v1": false, "v2": true, "v3": true, "v3_1": false, "cert_sha256": ["de29a434d033c33b766ecd53147a24271d595a9fd2a2c23dde5b418633c8b5b8"], "verified": true}}
+signing block: start=630382592 size=4088->4084 cd=630386688->630386684 eocd=631428928->631428924
+standalone apksigner verify exit=0
+  Verifies
+  Verified using v1 scheme (JAR signing): false
+  Verified using v2 scheme (APK Signature Scheme v2): true
+  Verified using v3 scheme (APK Signature Scheme v3): true
+  Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+  Number of signers: 1
+  Signer #1 certificate DN: CN=zeerk, OU=zeerk, O=zeerk, L=HangZhou, ST=ZheJiang, C=86
+  Signer #1 certificate SHA-256 digest: de29a434d033c33b766ecd53147a24271d595a9fd2a2c23dde5b418633c8b5b8
+apksigner version: 0.9
+SHA256SUMS.txt: 97a6d992811e88b4ae6ec78be9fff932a51fad1081cfea5dadd3f5ed77a7de29  com.zeekrlife.mobile-5.1.3-official-channel-third.apk
+
+== D. workflow embedded Python assertion (patch step) on real files ==
+exit=0
+stdout: patched size=631428946 sha256=97a6d992811e88b4ae6ec78be9fff932a51fad1081cfea5dadd3f5ed77a7de29 | walle channel: zeekrlife -> third | apksigner: v2=true v3=true cert_same=true cert_anchor=matched cert=de29a434d033c33b766ecd53147a24271d595a9fd2a2c23dde5b418633c8b5b8
+GITHUB_OUTPUT lines=6:
+  sha256=97a6d992811e88b4ae6ec78be9fff932a51fad1081cfea5dadd3f5ed77a7de29
+  size=631428946
+  old_channel=zeekrlife
+  cert_sha256=de29a434d033c33b766ecd53147a24271d595a9fd2a2c23dde5b418633c8b5b8
+  apksigner_version=0.9
+  verify_summary=v2=true,v3=true,cert_same=true,cert_anchor=matched
+
+== E. workflow embedded Python release-notes step ==
+exit=0
+release-notes.md bytes=1096 lines=25
+--- release-notes.md ---
+# 极氪 App 5.1.3（Walle channel=third）
+
+由 GitHub Actions 从极氪移动端下载页接口自动获取官方 APK，并仅改写 APK Signing Block 内的 Walle channel。未改签名证书、未重签。
+
+## 产物
+
+- 文件：`com.zeekrlife.mobile-5.1.3-official-channel-third.apk`
+- 版本：`5.1.3`
+- Walle channel：`zeekrlife` -> `third`
+- 大小：`631428946` bytes
+- SHA-256：`97a6d992811e88b4ae6ec78be9fff932a51fad1081cfea5dadd3f5ed77a7de29`
+
+## 上游
+
+- 下载页：https://m.zeekrlife.com/download
+- 官方 APK URL：https://zeekrlife-oss.zeekrlife.com/app/zeekr/release/com.zeekrlife.mobile-zeekrlife-release-v.5.1.3-2026121201-20261212170620.apk
+- 官方 APK 大小：`631428950` bytes
+- 官方 APK SHA-256：`d36560d757a8ee771ae5be8e89b4d34e4e4d658c5d3a89f399343cbab7df1c60`
+
+## 验证
+
+- `apksigner verify --verbose --print-certs`：v2=true、v3=true；输入/输出证书一致且匹配官方证书锚点
+- 证书 SHA-256：`de29a434d033c33b766ecd53147a24271d595a9fd2a2c23dde5b418633c8b5b8`
+- apksigner：`0.9`
+- Artifact：`zeekr-5.1.3-third-apk`
+
+------------------------
+
+== F. artifact inputs check (PowerShell equivalent of workflow `[ ! -s ]` loop) ==
+  OK   631428946 com.zeekrlife.mobile-5.1.3-official-channel-third.apk
+  OK         121 SHA256SUMS.txt
+  OK        2299 patch-result.json
+  OK         996 apksigner-verify.txt
+  OK        1096 release-notes.md
+
+DRY_RUN_OK: resolve -> patch(5.1.3 zeekrlife->third) -> apksigner -> assertion -> notes -> 5 artifact inputs all passed

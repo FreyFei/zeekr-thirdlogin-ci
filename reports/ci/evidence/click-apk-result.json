@@ -1,0 +1,91 @@
+{
+  "capturedAt": "2026-12-15T13:04:22.158Z",
+  "page": "https://m.zeekrlife.com/download",
+  "htmls": "[{\"tag\":\"SPAN\",\"cls\":\"download-title\",\"outer\":\"<span data-v-365d1af5=\\\"\\\" class=\\\"download-title\\\">Android 下载</span>\",\"parent\":\"<div data-v-365d1af5=\\\"\\\" class=\\\"download-wrapper mt-32\\\"><span data-v-365d1af5=\\\"\\\" class=\\\"android-logo\\\"></span><span data-v-365d1af5=\\\"\\\" class=\\\"download-title\\\">Android 下载</span></div>\"},{\"tag\":\"SPAN\",\"cls\":\"download-title\",\"outer\":\"<span data-v-365d1af5=\\\"\\\" class=\\\"download-title\\\">32位 Android 下载</span>\",\"parent\":\"<div data-v-365d1af5=\\\"\\\" class=\\\"download-wrapper mt-19\\\"><span data-v-365d1af5=\\\"\\\" class=\\\"android-logo\\\"></span><span data-v-365d1af5=\\\"\\\" class=\\\"download-title\\\">32位 Android 下载</span></div>\"}]",
+  "clicked": "{\"rect\":[75,336.9375,261.984375,46.46875],\"html\":\"<div data-v-365d1af5=\\\"\\\" class=\\\"download-wrapper mt-32\\\"><span data-v-365d1af5=\\\"\\\" class=\\\"android-logo\\\"></span><span data-v-365d1af5=\\\"\\\" class=\\\"download-title\\\">Android 下载</span></div>\"}",
+  "final": "{\"url\":\"https://m.zeekrlife.com/download\"}",
+  "hits": [
+    {
+      "kind": "req",
+      "u": "https://arms-retcode.aliyuncs.com/r.png?t=api&times=1&page=%5Bindex%5D&tag=&release=&environment=prod&begin=1797339852204&api=%2Fzeekrlife-app-user%2Fv1%2Fpub%2FappVersion&success=1&time=534&code=000000&msg=%7B%22id%22%3A%22391%22%2C%22appVersion%22%3A%225.1.3%22%2C%22appType%22%3A2%2C%22appSource%22%3A1%2C%22appDownloadUrl%22%3A%22https%3A%2F%2Fzeekrlife-oss.zeekrlife.com%2Fapp%2Fzeekr%2Frelease%2Fcom.zeekrlife.mobile-zeekrlife-release-v.5.1.3-2026121201-20261212170620.apk%22%2C%22qrCodeImageUrl%22%3A%22https%3A%2F%2Fzeekrlife-oss.zeekrlife.com%2FIMAGE%2F1%2Fmanage%2F2249%2Fzeekrlife-mp-osp%2F20231221%2F8ae86ebcdf524a5a94fd8609faff8703.png%22%2C%22versionDesc%22%3A%22%E4%BC%98%E5%8C%96%E4%B8%A8%E4%BF%AE%E5%A4%8D%E5%B7%B2%E7%9F%A5%E9%97%AE%E9%A2%98%EF%BC%8C%E6%8F%90%E5%8D%87%E7%94%A8%E6%88%B7%E4%BD%93%E9%AA%8C%22%2C%22forceUpdateFlag%22%3A0%2C%22historyVersionFlag%22%3A0%2C%22appStatus%22%3A1%2C%22grayEnabled%22%3A0%2C%22versionType%22%3A1%2C%22popupEnabled%22%3Atrue%2C%22grayCode%22%3A%22gray153%22%2C%22createdAt%22%3A%222026-12-09%2013%3A28%3A55%22%2C%22updatedAt%22%3A%222026-12-09%2013%3A28%3A55%22%7D&traceId=35ec097717973398503541000ec317&pv_id=4bmphxFUoXephXq6Uosta1898h05&domain=&sr=412x915&vp=412x915&ct=4g&uid=8RmzLxjhoU4p8Lqqbpzwmdp1R27q&sid=XXmbOxR8o6hpF8q1gp28mh6363kR&pid=biga4ftc41%400aafdf2b5cec317&_v=1.8.35&sampling=1&dl=https%3A%2F%2Fm.zeekrlife.com%2Fdownload&z=mxopqo97&post_res=",
+      "method": "POST",
+      "rid": "5472.138"
+    },
+    {
+      "kind": "resp",
+      "u": "https://arms-retcode.aliyuncs.com/r.png?t=api&times=1&page=%5Bindex%5D&tag=&release=&environment=prod&begin=1797339852204&api=%2Fzeekrlife-app-user%2Fv1%2Fpub%2FappVersion&success=1&time=534&code=000000&msg=%7B%22id%22%3A%22391%22%2C%22appVersion%22%3A%225.1.3%22%2C%22appType%22%3A2%2C%22appSource%22%3A1%2C%22appDownloadUrl%22%3A%22https%3A%2F%2Fzeekrlife-oss.zeekrlife.com%2Fapp%2Fzeekr%2Frelease%2Fcom.zeekrlife.mobile-zeekrlife-release-v.5.1.3-2026121201-20261212170620.apk%22%2C%22qrCodeImageUrl%22%3A%22https%3A%2F%2Fzeekrlife-oss.zeekrlife.com%2FIMAGE%2F1%2Fmanage%2F2249%2Fzeekrlife-mp-osp%2F20231221%2F8ae86ebcdf524a5a94fd8609faff8703.png%22%2C%22versionDesc%22%3A%22%E4%BC%98%E5%8C%96%E4%B8%A8%E4%BF%AE%E5%A4%8D%E5%B7%B2%E7%9F%A5%E9%97%AE%E9%A2%98%EF%BC%8C%E6%8F%90%E5%8D%87%E7%94%A8%E6%88%B7%E4%BD%93%E9%AA%8C%22%2C%22forceUpdateFlag%22%3A0%2C%22historyVersionFlag%22%3A0%2C%22appStatus%22%3A1%2C%22grayEnabled%22%3A0%2C%22versionType%22%3A1%2C%22popupEnabled%22%3Atrue%2C%22grayCode%22%3A%22gray153%22%2C%22createdAt%22%3A%222026-12-09%2013%3A28%3A55%22%2C%22updatedAt%22%3A%222026-12-09%2013%3A28%3A55%22%7D&traceId=35ec097717973398503541000ec317&pv_id=4bmphxFUoXephXq6Uosta1898h05&domain=&sr=412x915&vp=412x915&ct=4g&uid=8RmzLxjhoU4p8Lqqbpzwmdp1R27q&sid=XXmbOxR8o6hpF8q1gp28mh6363kR&pid=biga4ftc41%400aafdf2b5cec317&_v=1.8.35&sampling=1&dl=https%3A%2F%2Fm.zeekrlife.com%2Fdownload&z=mxopqo97&post_res=",
+      "status": 200,
+      "headers": {
+        "timing-allow-origin": "*",
+        "x-log-requestid": "8f0f47ef3437dbe17c87d77022ef263a",
+        "Connection": "keep-alive",
+        "Access-Control-Allow-Origin": "*",
+        "Content-Length": "0",
+        "Date": "Tue, 15 Dec 2026 13:06:36 GMT",
+        "Vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+        "Server": "AliyunSLS"
+      },
+      "rid": "5472.138"
+    },
+    {
+      "kind": "req",
+      "u": "https://arms-retcode.aliyuncs.com/r.png?t=api&times=1&page=%5Bindex%5D&tag=&release=&environment=prod&begin=1797339857152&api=%2Fzeekrlife-app-user%2Fv1%2Fpub%2FappVersion&success=1&time=110&code=000000&msg=%7B%22id%22%3A%22391%22%2C%22appVersion%22%3A%225.1.3%22%2C%22appType%22%3A2%2C%22appSource%22%3A1%2C%22appDownloadUrl%22%3A%22https%3A%2F%2Fzeekrlife-oss.zeekrlife.com%2Fapp%2Fzeekr%2Frelease%2Fcom.zeekrlife.mobile-zeekrlife-release-v.5.1.3-2026121201-20261212170620.apk%22%2C%22qrCodeImageUrl%22%3A%22https%3A%2F%2Fzeekrlife-oss.zeekrlife.com%2FIMAGE%2F1%2Fmanage%2F2249%2Fzeekrlife-mp-osp%2F20231221%2F8ae86ebcdf524a5a94fd8609faff8703.png%22%2C%22versionDesc%22%3A%22%E4%BC%98%E5%8C%96%E4%B8%A8%E4%BF%AE%E5%A4%8D%E5%B7%B2%E7%9F%A5%E9%97%AE%E9%A2%98%EF%BC%8C%E6%8F%90%E5%8D%87%E7%94%A8%E6%88%B7%E4%BD%93%E9%AA%8C%22%2C%22forceUpdateFlag%22%3A0%2C%22historyVersionFlag%22%3A0%2C%22appStatus%22%3A1%2C%22grayEnabled%22%3A0%2C%22versionType%22%3A1%2C%22popupEnabled%22%3Atrue%2C%22grayCode%22%3A%22gray153%22%2C%22createdAt%22%3A%222026-12-09%2013%3A28%3A55%22%2C%22updatedAt%22%3A%222026-12-09%2013%3A28%3A55%22%7D&traceId=35ec097717973398503541000ec317&pv_id=4bmphxFUoXephXq6Uosta1898h05&domain=&sr=412x915&vp=412x915&ct=4g&uid=8RmzLxjhoU4p8Lqqbpzwmdp1R27q&sid=XXmbOxR8o6hpF8q1gp28mh6363kR&pid=biga4ftc41%400aafdf2b5cec317&_v=1.8.35&sampling=1&dl=https%3A%2F%2Fm.zeekrlife.com%2Fdownload&z=mxopqo99&post_res=",
+      "method": "POST",
+      "rid": "5472.146"
+    },
+    {
+      "kind": "req",
+      "u": "https://zeekrlife-oss.zeekrlife.com/app/zeekr/release/com.zeekrlife.mobile-zeekrlife-release-v.5.1.3-2026121201-20261212170620.apk",
+      "method": "GET",
+      "rid": "8B6AC590328B7FF51E1CDF9C670BC954"
+    },
+    {
+      "kind": "resp",
+      "u": "https://arms-retcode.aliyuncs.com/r.png?t=api&times=1&page=%5Bindex%5D&tag=&release=&environment=prod&begin=1797339857152&api=%2Fzeekrlife-app-user%2Fv1%2Fpub%2FappVersion&success=1&time=110&code=000000&msg=%7B%22id%22%3A%22391%22%2C%22appVersion%22%3A%225.1.3%22%2C%22appType%22%3A2%2C%22appSource%22%3A1%2C%22appDownloadUrl%22%3A%22https%3A%2F%2Fzeekrlife-oss.zeekrlife.com%2Fapp%2Fzeekr%2Frelease%2Fcom.zeekrlife.mobile-zeekrlife-release-v.5.1.3-2026121201-20261212170620.apk%22%2C%22qrCodeImageUrl%22%3A%22https%3A%2F%2Fzeekrlife-oss.zeekrlife.com%2FIMAGE%2F1%2Fmanage%2F2249%2Fzeekrlife-mp-osp%2F20231221%2F8ae86ebcdf524a5a94fd8609faff8703.png%22%2C%22versionDesc%22%3A%22%E4%BC%98%E5%8C%96%E4%B8%A8%E4%BF%AE%E5%A4%8D%E5%B7%B2%E7%9F%A5%E9%97%AE%E9%A2%98%EF%BC%8C%E6%8F%90%E5%8D%87%E7%94%A8%E6%88%B7%E4%BD%93%E9%AA%8C%22%2C%22forceUpdateFlag%22%3A0%2C%22historyVersionFlag%22%3A0%2C%22appStatus%22%3A1%2C%22grayEnabled%22%3A0%2C%22versionType%22%3A1%2C%22popupEnabled%22%3Atrue%2C%22grayCode%22%3A%22gray153%22%2C%22createdAt%22%3A%222026-12-09%2013%3A28%3A55%22%2C%22updatedAt%22%3A%222026-12-09%2013%3A28%3A55%22%7D&traceId=35ec097717973398503541000ec317&pv_id=4bmphxFUoXephXq6Uosta1898h05&domain=&sr=412x915&vp=412x915&ct=4g&uid=8RmzLxjhoU4p8Lqqbpzwmdp1R27q&sid=XXmbOxR8o6hpF8q1gp28mh6363kR&pid=biga4ftc41%400aafdf2b5cec317&_v=1.8.35&sampling=1&dl=https%3A%2F%2Fm.zeekrlife.com%2Fdownload&z=mxopqo99&post_res=",
+      "status": 200,
+      "headers": {
+        "timing-allow-origin": "*",
+        "x-log-requestid": "d2f3877fe12e738278a8a4b612148290",
+        "Connection": "keep-alive",
+        "Access-Control-Allow-Origin": "*",
+        "Content-Length": "0",
+        "Date": "Tue, 15 Dec 2026 13:06:41 GMT",
+        "Vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+        "Server": "AliyunSLS"
+      },
+      "rid": "5472.146"
+    },
+    {
+      "kind": "resp",
+      "u": "https://zeekrlife-oss.zeekrlife.com/app/zeekr/release/com.zeekrlife.mobile-zeekrlife-release-v.5.1.3-2026121201-20261212170620.apk",
+      "status": 200,
+      "headers": {
+        "accept-ranges": "bytes",
+        "age": "2297",
+        "ali-swift-global-savetime": "1797337704",
+        "content-length": "631428950",
+        "content-type": "application/vnd.android.package-archive",
+        "date": "Tue, 15 Dec 2026 12:28:24 GMT",
+        "eagleid": "7544541717973400012808885e",
+        "etag": "\"0F29F7191AD0DD28FCBBF686FC29EF2E-246\"",
+        "last-modified": "Sat, 12 Dec 2026 09:38:41 GMT",
+        "server": "Tengine",
+        "timing-allow-origin": "*",
+        "vary": "Origin",
+        "via": "cache56.l2cn3058[0,0,200-0,H], cache21.l2cn3058[2,0], ens-cache4.cn8728[0,0,200-0,H], ens-cache3.cn8728[2,0]",
+        "x-cache": "HIT TCP_MEM_HIT dirn:-2:-2",
+        "x-oss-cdn-auth": "success",
+        "x-oss-hash-crc64ecma": "11552236834046139417",
+        "x-oss-object-type": "Multipart",
+        "x-oss-request-id": "6B2132680F0E22353901656A",
+        "x-oss-server-side-encryption": "AES256",
+        "x-oss-server-time": "14",
+        "x-oss-storage-class": "Standard",
+        "x-oss-version-id": "CAEQiQEYgYCAj_K8ppMaIiA1ODU2ZmVhZDE0MTg0M2NkODVkY2FlZDQ0ZTA3YjQ3Ng--",
+        "x-swift-cachetime": "3600",
+        "x-swift-savetime": "Tue, 15 Dec 2026 12:28:36 GMT"
+      },
+      "rid": "8B6AC590328B7FF51E1CDF9C670BC954"
+    }
+  ]
+}

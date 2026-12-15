@@ -1,0 +1,16 @@
+workflow=.github\workflows\zeekr-thirdlogin.yml bytes=24879 steps=12
+01 name=Checkout repository id=- uses=actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+02 name=Setup Node.js id=- uses=actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+03 name=Resolve latest mobile APK id=resolve uses=-
+04 name=Validate resolved version, URL and app id id=resolved uses=-
+05 name=Compute release identity and check previous release id=meta uses=-
+06 name=Download official APK id=download uses=-
+07 name=Patch Walle channel and verify signatures id=patch uses=-
+   python compile OK (68 lines)
+08 name=Prepare release notes id=- uses=-
+   python compile OK (27 lines)
+09 name=Validate artifact inputs id=artifact_files uses=-
+10 name=Upload workflow artifact id=upload uses=actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+11 name=Create or update GitHub Release id=release uses=softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5
+12 name=Print run summary id=- uses=-
+STATIC VALIDATION PASS (PyYAML + embedded Python compile; no bash available locally)

@@ -1,0 +1,277 @@
+{
+  "capturedAt": "2026-12-15T13:00:47.349Z",
+  "url": "https://m.zeekrlife.com/download",
+  "ua": "Mozilla/5.0 (Linux; Android 14; V2364A) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36",
+  "appVersionRequests": [
+    {
+      "rid": "C575E8DBC1265AC0691C1CA6572D155B",
+      "url": "https://api-gw-toc.zeekrlife.com/zeekrlife-app-user/v1/pub/appVersion?appSource=1&appType=1&t=1797339637368",
+      "method": "OPTIONS",
+      "headers": {
+        "Accept": "*/*",
+        "Access-Control-Request-Headers": "app_code,app_type,appid,cache-control,device_id,eagleeye-sessionid,eagleeye-traceid,platform,platform_h5,risk_platform,risktimestamp,version,workspaceid,x-cors-onex97fb91f061405-prod,x_ca_key,x_ca_nonce,x_ca_sign,x_ca_timestamp",
+        "Access-Control-Request-Method": "GET",
+        "Origin": "https://m.zeekrlife.com",
+        "Sec-Fetch-Mode": "cors",
+        "User-Agent": "Mozilla/5.0 (Linux; Android 14; V2364A) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36"
+      }
+    },
+    {
+      "rid": "2C229F27782CE916E129F957720CB1A6",
+      "url": "https://api-gw-toc.zeekrlife.com/zeekrlife-app-user/v1/pub/appVersion?appSource=1&appType=2&t=1797339637368",
+      "method": "OPTIONS",
+      "headers": {
+        "Accept": "*/*",
+        "Access-Control-Request-Headers": "app_code,app_type,appid,cache-control,device_id,eagleeye-sessionid,eagleeye-traceid,platform,platform_h5,risk_platform,risktimestamp,version,workspaceid,x-cors-onex97fb91f061405-prod,x_ca_key,x_ca_nonce,x_ca_sign,x_ca_timestamp",
+        "Access-Control-Request-Method": "GET",
+        "Origin": "https://m.zeekrlife.com",
+        "Sec-Fetch-Mode": "cors",
+        "User-Agent": "Mozilla/5.0 (Linux; Android 14; V2364A) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36"
+      }
+    },
+    {
+      "rid": "14148.125",
+      "url": "https://api-gw-toc.zeekrlife.com/zeekrlife-app-user/v1/pub/appVersion?appSource=1&appType=1&t=1797339637368",
+      "method": "GET",
+      "headers": {
+        "AppId": "ONEX97FB91F061405",
+        "WorkspaceId": "prod",
+        "app_code": "toc_h5_office_zeekrapp",
+        "x_ca_timestamp": "1797339637408",
+        "x_ca_sign": "b97583aa5e6ef705357ace9a694d8ac9fb745fa8",
+        "Eagleeye-Traceid": "",
+        "risk_platform": "",
+        "riskTimeStamp": "1797339637415",
+        "Accept": "application/json, text/plain, */*",
+        "device_id": "07329775920251227642",
+        "platform": "WEB_MOBILE",
+        "platform_h5": "",
+        "x_ca_nonce": "wQEPcQeDw4nDT4C",
+        "Cache-Control": "no-cache",
+        "Referer": "https://m.zeekrlife.com/",
+        "Accept-Language": "zh-CN,zh;q=0.9;q=0.9",
+        "app_type": "h5",
+        "X-CORS-ONEX97FB91F061405-prod": "1",
+        "Eagleeye-Sessionid": "",
+        "User-Agent": "Mozilla/5.0 (Linux; Android 14; V2364A) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36",
+        "Version": "2",
+        "x_ca_key": "H5-SIGN-SECRET-KEY"
+      }
+    },
+    {
+      "rid": "14148.126",
+      "url": "https://api-gw-toc.zeekrlife.com/zeekrlife-app-user/v1/pub/appVersion?appSource=1&appType=2&t=1797339637368",
+      "method": "GET",
+      "headers": {
+        "AppId": "ONEX97FB91F061405",
+        "WorkspaceId": "prod",
+        "app_code": "toc_h5_office_zeekrapp",
+        "x_ca_timestamp": "1797339637415",
+        "x_ca_sign": "be148f6f2fd2127df05d4fa78dd0ca6434b3d8d5",
+        "Eagleeye-Traceid": "",
+        "risk_platform": "",
+        "riskTimeStamp": "1797339637418",
+        "Accept": "application/json, text/plain, */*",
+        "device_id": "07329775920251227642",
+        "platform": "WEB_MOBILE",
+        "platform_h5": "",
+        "x_ca_nonce": "tsxGZncQyRTC3sx",
+        "Cache-Control": "no-cache",
+        "Referer": "https://m.zeekrlife.com/",
+        "Accept-Language": "zh-CN,zh;q=0.9;q=0.9",
+        "app_type": "h5",
+        "X-CORS-ONEX97FB91F061405-prod": "1",
+        "Eagleeye-Sessionid": "",
+        "User-Agent": "Mozilla/5.0 (Linux; Android 14; V2364A) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36",
+        "Version": "2",
+        "x_ca_key": "H5-SIGN-SECRET-KEY"
+      }
+    },
+    {
+      "rid": "14148.135",
+      "url": "https://arms-retcode.aliyuncs.com/r.png?t=api&times=1&page=%5Bindex%5D&tag=&release=&environment=prod&begin=1797339637368&api=%2Fzeekrlife-app-user%2Fv1%2Fpub%2FappVersion&success=1&time=203&code=000000&msg=%7B%22id%22%3A%22391%22%2C%22appVersion%22%3A%225.1.3%22%2C%22appType%22%3A2%2C%22appSource%22%3A1%2C%22appDownloadUrl%22%3A%22https%3A%2F%2Fzeekrlife-oss.zeekrlife.com%2Fapp%2Fzeekr%2Frelease%2Fcom.zeekrlife.mobile-zeekrlife-release-v.5.1.3-2026121201-20261212170620.apk%22%2C%22qrCodeImageUrl%22%3A%22https%3A%2F%2Fzeekrlife-oss.zeekrlife.com%2FIMAGE%2F1%2Fmanage%2F2249%2Fzeekrlife-mp-osp%2F20231221%2F8ae86ebcdf524a5a94fd8609faff8703.png%22%2C%22versionDesc%22%3A%22%E4%BC%98%E5%8C%96%E4%B8%A8%E4%BF%AE%E5%A4%8D%E5%B7%B2%E7%9F%A5%E9%97%AE%E9%A2%98%EF%BC%8C%E6%8F%90%E5%8D%87%E7%94%A8%E6%88%B7%E4%BD%93%E9%AA%8C%22%2C%22forceUpdateFlag%22%3A0%2C%22historyVersionFlag%22%3A0%2C%22appStatus%22%3A1%2C%22grayEnabled%22%3A0%2C%22versionType%22%3A1%2C%22popupEnabled%22%3Atrue%2C%22grayCode%22%3A%22gray153%22%2C%22createdAt%22%3A%222026-12-09%2013%3A28%3A55%22%2C%22updatedAt%22%3A%222026-12-09%2013%3A28%3A55%22%7D&traceId=f69fb91917973396356151000ec317&pv_id=3pmI6xssowzpybmdd2j8l21aeatC&domain=&sr=412x915&vp=412x915&ct=4g&uid=b4myvx9Ro0FpsFm7R3zzuLzen0IU&sid=bpmwFxv8owap4pm6j3hwuzyf2X4L&pid=biga4ftc41%400aafdf2b5cec317&_v=1.8.35&sampling=1&dl=https%3A%2F%2Fm.zeekrlife.com%2Fdownload&z=mxopm2k8&post_res=",
+      "method": "POST",
+      "headers": {
+        "Referer": "https://m.zeekrlife.com/",
+        "User-Agent": "Mozilla/5.0 (Linux; Android 14; V2364A) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36",
+        "Accept-Language": "zh-CN,zh;q=0.9;q=0.9",
+        "Content-Type": "text/plain"
+      },
+      "postData": "{}"
+    },
+    {
+      "rid": "14148.136",
+      "url": "https://arms-retcode.aliyuncs.com/r.png?t=api&times=1&page=%5Bindex%5D&tag=&release=&environment=prod&begin=1797339637368&api=%2Fzeekrlife-app-user%2Fv1%2Fpub%2FappVersion&success=1&time=249&code=000000&msg=%7B%22id%22%3A%22390%22%2C%22appVersion%22%3A%225.1.3%22%2C%22appType%22%3A1%2C%22appSource%22%3A1%2C%22appDownloadUrl%22%3A%22http%3A%2F%2Fitunes.apple.com%2Fcn%2Fapp%2Fid1570277888%3Fmt%3D8%22%2C%22qrCodeImageUrl%22%3A%22https%3A%2F%2Fzeekrlife-oss.zeekrlife.com%2FIMAGE%2F1%2Fmanage%2F2249%2Fzeekrlife-mp-osp%2F20231221%2F8ae86ebcdf524a5a94fd8609faff8703.png%22%2C%22versionDesc%22%3A%22%E4%BC%98%E5%8C%96%E4%B8%A8%E4%BF%AE%E5%A4%8D%E5%B7%B2%E7%9F%A5%E9%97%AE%E9%A2%98%EF%BC%8C%E6%8F%90%E5%8D%87%E7%94%A8%E6%88%B7%E4%BD%93%E9%AA%8C%22%2C%22forceUpdateFlag%22%3A0%2C%22historyVersionFlag%22%3A0%2C%22appStatus%22%3A1%2C%22grayEnabled%22%3A0%2C%22versionType%22%3A1%2C%22popupEnabled%22%3Afalse%2C%22grayCode%22%3A%22gray153%22%2C%22createdAt%22%3A%222026-12-09%2013%3A27%3A50%22%2C%22updatedAt%22%3A%222026-12-09%2013%3A27%3A50%22%7D&traceId=f69fb91917973396356151000ec317&pv_id=3pmI6xssowzpybmdd2j8l21aeatC&domain=&sr=412x915&vp=412x915&ct=4g&uid=b4myvx9Ro0FpsFm7R3zzuLzen0IU&sid=bpmwFxv8owap4pm6j3hwuzyf2X4L&pid=biga4ftc41%400aafdf2b5cec317&_v=1.8.35&sampling=1&dl=https%3A%2F%2Fm.zeekrlife.com%2Fdownload&z=mxopm2k9&post_res=",
+      "method": "POST",
+      "headers": {
+        "Referer": "https://m.zeekrlife.com/",
+        "User-Agent": "Mozilla/5.0 (Linux; Android 14; V2364A) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36",
+        "Accept-Language": "zh-CN,zh;q=0.9;q=0.9",
+        "Content-Type": "text/plain"
+      },
+      "postData": "{}"
+    }
+  ],
+  "appVersionResponses": [
+    {
+      "rid": "C575E8DBC1265AC0691C1CA6572D155B",
+      "url": "https://api-gw-toc.zeekrlife.com/zeekrlife-app-user/v1/pub/appVersion?appSource=1&appType=1&t=1797339637368",
+      "status": 200,
+      "headers": {
+        "access-control-allow-headers": "app_code,app_type,appid,cache-control,device_id,eagleeye-sessionid,eagleeye-traceid,platform,platform_h5,risk_platform,risktimestamp,version,workspaceid,x-cors-onex97fb91f061405-prod,x_ca_key,x_ca_nonce,x_ca_sign,x_ca_timestamp",
+        "access-control-allow-methods": "GET,POST,OPTIONS,PUT,DELETE,HEAD,PATCH",
+        "access-control-allow-origin": "https://m.zeekrlife.com",
+        "access-control-max-age": "86400",
+        "content-length": "0",
+        "date": "Tue, 15 Dec 2026 13:03:01 GMT",
+        "req-arrive-time": "1797339781220",
+        "req-cost-time": "16",
+        "resp-start-time": "1797339781236",
+        "server": "istio-envoy",
+        "x-envoy-upstream-service-time": "15"
+      }
+    },
+    {
+      "rid": "2C229F27782CE916E129F957720CB1A6",
+      "url": "https://api-gw-toc.zeekrlife.com/zeekrlife-app-user/v1/pub/appVersion?appSource=1&appType=2&t=1797339637368",
+      "status": 200,
+      "headers": {
+        "access-control-allow-headers": "app_code,app_type,appid,cache-control,device_id,eagleeye-sessionid,eagleeye-traceid,platform,platform_h5,risk_platform,risktimestamp,version,workspaceid,x-cors-onex97fb91f061405-prod,x_ca_key,x_ca_nonce,x_ca_sign,x_ca_timestamp",
+        "access-control-allow-methods": "GET,POST,OPTIONS,PUT,DELETE,HEAD,PATCH",
+        "access-control-allow-origin": "https://m.zeekrlife.com",
+        "access-control-max-age": "86400",
+        "content-length": "0",
+        "date": "Tue, 15 Dec 2026 13:03:01 GMT",
+        "req-arrive-time": "1797339781221",
+        "req-cost-time": "12",
+        "resp-start-time": "1797339781233",
+        "server": "istio-envoy",
+        "x-envoy-upstream-service-time": "11"
+      }
+    },
+    {
+      "rid": "14148.126",
+      "url": "https://api-gw-toc.zeekrlife.com/zeekrlife-app-user/v1/pub/appVersion?appSource=1&appType=2&t=1797339637368",
+      "status": 200,
+      "headers": {
+        "x-geek-traceid": "5bd6ae4be0e7f70ea3717915117b2dde",
+        "transfer-encoding": "chunked",
+        "x-envoy-upstream-service-time": "25",
+        "resp-start-time": "1797339781298",
+        "req-cost-time": "26",
+        "access-control-allow-origin": "https://m.zeekrlife.com",
+        "date": "Tue, 15 Dec 2026 13:03:00 GMT",
+        "content-type": "application/json",
+        "server": "istio-envoy",
+        "req-arrive-time": "1797339781272"
+      }
+    },
+    {
+      "rid": "14148.125",
+      "url": "https://api-gw-toc.zeekrlife.com/zeekrlife-app-user/v1/pub/appVersion?appSource=1&appType=1&t=1797339637368",
+      "status": 200,
+      "headers": {
+        "x-geek-traceid": "7be2d6b0491f18425db68ec1fd77f6df",
+        "transfer-encoding": "chunked",
+        "x-envoy-upstream-service-time": "23",
+        "resp-start-time": "1797339781295",
+        "req-cost-time": "24",
+        "access-control-allow-origin": "https://m.zeekrlife.com",
+        "date": "Tue, 15 Dec 2026 13:03:00 GMT",
+        "content-type": "application/json",
+        "server": "istio-envoy",
+        "req-arrive-time": "1797339781271"
+      }
+    },
+    {
+      "rid": "14148.135",
+      "url": "https://arms-retcode.aliyuncs.com/r.png?t=api&times=1&page=%5Bindex%5D&tag=&release=&environment=prod&begin=1797339637368&api=%2Fzeekrlife-app-user%2Fv1%2Fpub%2FappVersion&success=1&time=203&code=000000&msg=%7B%22id%22%3A%22391%22%2C%22appVersion%22%3A%225.1.3%22%2C%22appType%22%3A2%2C%22appSource%22%3A1%2C%22appDownloadUrl%22%3A%22https%3A%2F%2Fzeekrlife-oss.zeekrlife.com%2Fapp%2Fzeekr%2Frelease%2Fcom.zeekrlife.mobile-zeekrlife-release-v.5.1.3-2026121201-20261212170620.apk%22%2C%22qrCodeImageUrl%22%3A%22https%3A%2F%2Fzeekrlife-oss.zeekrlife.com%2FIMAGE%2F1%2Fmanage%2F2249%2Fzeekrlife-mp-osp%2F20231221%2F8ae86ebcdf524a5a94fd8609faff8703.png%22%2C%22versionDesc%22%3A%22%E4%BC%98%E5%8C%96%E4%B8%A8%E4%BF%AE%E5%A4%8D%E5%B7%B2%E7%9F%A5%E9%97%AE%E9%A2%98%EF%BC%8C%E6%8F%90%E5%8D%87%E7%94%A8%E6%88%B7%E4%BD%93%E9%AA%8C%22%2C%22forceUpdateFlag%22%3A0%2C%22historyVersionFlag%22%3A0%2C%22appStatus%22%3A1%2C%22grayEnabled%22%3A0%2C%22versionType%22%3A1%2C%22popupEnabled%22%3Atrue%2C%22grayCode%22%3A%22gray153%22%2C%22createdAt%22%3A%222026-12-09%2013%3A28%3A55%22%2C%22updatedAt%22%3A%222026-12-09%2013%3A28%3A55%22%7D&traceId=f69fb91917973396356151000ec317&pv_id=3pmI6xssowzpybmdd2j8l21aeatC&domain=&sr=412x915&vp=412x915&ct=4g&uid=b4myvx9Ro0FpsFm7R3zzuLzen0IU&sid=bpmwFxv8owap4pm6j3hwuzyf2X4L&pid=biga4ftc41%400aafdf2b5cec317&_v=1.8.35&sampling=1&dl=https%3A%2F%2Fm.zeekrlife.com%2Fdownload&z=mxopm2k8&post_res=",
+      "status": 200,
+      "headers": {
+        "timing-allow-origin": "*",
+        "x-log-requestid": "a5564152bca38698a308f69896cc38fb",
+        "Connection": "keep-alive",
+        "Access-Control-Allow-Origin": "*",
+        "Content-Length": "0",
+        "Date": "Tue, 15 Dec 2026 13:03:01 GMT",
+        "Vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+        "Server": "AliyunSLS"
+      }
+    },
+    {
+      "rid": "14148.136",
+      "url": "https://arms-retcode.aliyuncs.com/r.png?t=api&times=1&page=%5Bindex%5D&tag=&release=&environment=prod&begin=1797339637368&api=%2Fzeekrlife-app-user%2Fv1%2Fpub%2FappVersion&success=1&time=249&code=000000&msg=%7B%22id%22%3A%22390%22%2C%22appVersion%22%3A%225.1.3%22%2C%22appType%22%3A1%2C%22appSource%22%3A1%2C%22appDownloadUrl%22%3A%22http%3A%2F%2Fitunes.apple.com%2Fcn%2Fapp%2Fid1570277888%3Fmt%3D8%22%2C%22qrCodeImageUrl%22%3A%22https%3A%2F%2Fzeekrlife-oss.zeekrlife.com%2FIMAGE%2F1%2Fmanage%2F2249%2Fzeekrlife-mp-osp%2F20231221%2F8ae86ebcdf524a5a94fd8609faff8703.png%22%2C%22versionDesc%22%3A%22%E4%BC%98%E5%8C%96%E4%B8%A8%E4%BF%AE%E5%A4%8D%E5%B7%B2%E7%9F%A5%E9%97%AE%E9%A2%98%EF%BC%8C%E6%8F%90%E5%8D%87%E7%94%A8%E6%88%B7%E4%BD%93%E9%AA%8C%22%2C%22forceUpdateFlag%22%3A0%2C%22historyVersionFlag%22%3A0%2C%22appStatus%22%3A1%2C%22grayEnabled%22%3A0%2C%22versionType%22%3A1%2C%22popupEnabled%22%3Afalse%2C%22grayCode%22%3A%22gray153%22%2C%22createdAt%22%3A%222026-12-09%2013%3A27%3A50%22%2C%22updatedAt%22%3A%222026-12-09%2013%3A27%3A50%22%7D&traceId=f69fb91917973396356151000ec317&pv_id=3pmI6xssowzpybmdd2j8l21aeatC&domain=&sr=412x915&vp=412x915&ct=4g&uid=b4myvx9Ro0FpsFm7R3zzuLzen0IU&sid=bpmwFxv8owap4pm6j3hwuzyf2X4L&pid=biga4ftc41%400aafdf2b5cec317&_v=1.8.35&sampling=1&dl=https%3A%2F%2Fm.zeekrlife.com%2Fdownload&z=mxopm2k9&post_res=",
+      "status": 200,
+      "headers": {
+        "timing-allow-origin": "*",
+        "x-log-requestid": "d5d05303caaf5e28b160487c269e7b06",
+        "Connection": "keep-alive",
+        "Access-Control-Allow-Origin": "*",
+        "Content-Length": "0",
+        "Date": "Tue, 15 Dec 2026 13:03:01 GMT",
+        "Vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+        "Server": "AliyunSLS"
+      }
+    }
+  ],
+  "appVersionBodies": [
+    {
+      "url": "https://api-gw-toc.zeekrlife.com/zeekrlife-app-user/v1/pub/appVersion?appSource=1&appType=1&t=1797339637368",
+      "status": 200,
+      "error": "{\"code\":-32000,\"message\":\"No resource with given identifier found\"}"
+    },
+    {
+      "url": "https://api-gw-toc.zeekrlife.com/zeekrlife-app-user/v1/pub/appVersion?appSource=1&appType=2&t=1797339637368",
+      "status": 200,
+      "error": "{\"code\":-32000,\"message\":\"No resource with given identifier found\"}"
+    },
+    {
+      "url": "https://api-gw-toc.zeekrlife.com/zeekrlife-app-user/v1/pub/appVersion?appSource=1&appType=2&t=1797339637368",
+      "status": 200,
+      "body": "{\"code\":\"000000\",\"msg\":\"成功\",\"date\":\"1797339781292\",\"data\":{\"id\":\"391\",\"appVersion\":\"5.1.3\",\"appType\":2,\"appSource\":1,\"appDownloadUrl\":\"https://zeekrlife-oss.zeekrlife.com/app/zeekr/release/com.zeekrlife.mobile-zeekrlife-release-v.5.1.3-2026121201-20261212170620.apk\",\"qrCodeImageUrl\":\"https://zeekrlife-oss.zeekrlife.com/IMAGE/1/manage/2249/zeekrlife-mp-osp/20231221/8ae86ebcdf524a5a94fd8609faff8703.png\",\"versionDesc\":\"优化丨修复已知问题，提升用户体验\",\"forceUpdateFlag\":0,\"historyVersionFlag\":0,\"appStatus\":1,\"grayEnabled\":0,\"versionType\":1,\"popupEnabled\":true,\"grayCode\":\"gray153\",\"createdAt\":\"2026-12-09 13:28:55\",\"updatedAt\":\"2026-12-09 13:28:55\"}}"
+    },
+    {
+      "url": "https://api-gw-toc.zeekrlife.com/zeekrlife-app-user/v1/pub/appVersion?appSource=1&appType=1&t=1797339637368",
+      "status": 200,
+      "body": "{\"code\":\"000000\",\"msg\":\"成功\",\"date\":\"1797339781290\",\"data\":{\"id\":\"390\",\"appVersion\":\"5.1.3\",\"appType\":1,\"appSource\":1,\"appDownloadUrl\":\"http://itunes.apple.com/cn/app/id1570277888?mt=8\",\"qrCodeImageUrl\":\"https://zeekrlife-oss.zeekrlife.com/IMAGE/1/manage/2249/zeekrlife-mp-osp/20231221/8ae86ebcdf524a5a94fd8609faff8703.png\",\"versionDesc\":\"优化丨修复已知问题，提升用户体验\",\"forceUpdateFlag\":0,\"historyVersionFlag\":0,\"appStatus\":1,\"grayEnabled\":0,\"versionType\":1,\"popupEnabled\":false,\"grayCode\":\"gray153\",\"createdAt\":\"2026-12-09 13:27:50\",\"updatedAt\":\"2026-12-09 13:27:50\"}}"
+    },
+    {
+      "url": "https://arms-retcode.aliyuncs.com/r.png?t=api&times=1&page=%5Bindex%5D&tag=&release=&environment=prod&begin=1797339637368&api=%2Fzeekrlife-app-user%2Fv1%2Fpub%2FappVersion&success=1&time=203&code=000000&msg=%7B%22id%22%3A%22391%22%2C%22appVersion%22%3A%225.1.3%22%2C%22appType%22%3A2%2C%22appSource%22%3A1%2C%22appDownloadUrl%22%3A%22https%3A%2F%2Fzeekrlife-oss.zeekrlife.com%2Fapp%2Fzeekr%2Frelease%2Fcom.zeekrlife.mobile-zeekrlife-release-v.5.1.3-2026121201-20261212170620.apk%22%2C%22qrCodeImageUrl%22%3A%22https%3A%2F%2Fzeekrlife-oss.zeekrlife.com%2FIMAGE%2F1%2Fmanage%2F2249%2Fzeekrlife-mp-osp%2F20231221%2F8ae86ebcdf524a5a94fd8609faff8703.png%22%2C%22versionDesc%22%3A%22%E4%BC%98%E5%8C%96%E4%B8%A8%E4%BF%AE%E5%A4%8D%E5%B7%B2%E7%9F%A5%E9%97%AE%E9%A2%98%EF%BC%8C%E6%8F%90%E5%8D%87%E7%94%A8%E6%88%B7%E4%BD%93%E9%AA%8C%22%2C%22forceUpdateFlag%22%3A0%2C%22historyVersionFlag%22%3A0%2C%22appStatus%22%3A1%2C%22grayEnabled%22%3A0%2C%22versionType%22%3A1%2C%22popupEnabled%22%3Atrue%2C%22grayCode%22%3A%22gray153%22%2C%22createdAt%22%3A%222026-12-09%2013%3A28%3A55%22%2C%22updatedAt%22%3A%222026-12-09%2013%3A28%3A55%22%7D&traceId=f69fb91917973396356151000ec317&pv_id=3pmI6xssowzpybmdd2j8l21aeatC&domain=&sr=412x915&vp=412x915&ct=4g&uid=b4myvx9Ro0FpsFm7R3zzuLzen0IU&sid=bpmwFxv8owap4pm6j3hwuzyf2X4L&pid=biga4ftc41%400aafdf2b5cec317&_v=1.8.35&sampling=1&dl=https%3A%2F%2Fm.zeekrlife.com%2Fdownload&z=mxopm2k8&post_res=",
+      "status": 200,
+      "body": ""
+    },
+    {
+      "url": "https://arms-retcode.aliyuncs.com/r.png?t=api&times=1&page=%5Bindex%5D&tag=&release=&environment=prod&begin=1797339637368&api=%2Fzeekrlife-app-user%2Fv1%2Fpub%2FappVersion&success=1&time=249&code=000000&msg=%7B%22id%22%3A%22390%22%2C%22appVersion%22%3A%225.1.3%22%2C%22appType%22%3A1%2C%22appSource%22%3A1%2C%22appDownloadUrl%22%3A%22http%3A%2F%2Fitunes.apple.com%2Fcn%2Fapp%2Fid1570277888%3Fmt%3D8%22%2C%22qrCodeImageUrl%22%3A%22https%3A%2F%2Fzeekrlife-oss.zeekrlife.com%2FIMAGE%2F1%2Fmanage%2F2249%2Fzeekrlife-mp-osp%2F20231221%2F8ae86ebcdf524a5a94fd8609faff8703.png%22%2C%22versionDesc%22%3A%22%E4%BC%98%E5%8C%96%E4%B8%A8%E4%BF%AE%E5%A4%8D%E5%B7%B2%E7%9F%A5%E9%97%AE%E9%A2%98%EF%BC%8C%E6%8F%90%E5%8D%87%E7%94%A8%E6%88%B7%E4%BD%93%E9%AA%8C%22%2C%22forceUpdateFlag%22%3A0%2C%22historyVersionFlag%22%3A0%2C%22appStatus%22%3A1%2C%22grayEnabled%22%3A0%2C%22versionType%22%3A1%2C%22popupEnabled%22%3Afalse%2C%22grayCode%22%3A%22gray153%22%2C%22createdAt%22%3A%222026-12-09%2013%3A27%3A50%22%2C%22updatedAt%22%3A%222026-12-09%2013%3A27%3A50%22%7D&traceId=f69fb91917973396356151000ec317&pv_id=3pmI6xssowzpybmdd2j8l21aeatC&domain=&sr=412x915&vp=412x915&ct=4g&uid=b4myvx9Ro0FpsFm7R3zzuLzen0IU&sid=bpmwFxv8owap4pm6j3hwuzyf2X4L&pid=biga4ftc41%400aafdf2b5cec317&_v=1.8.35&sampling=1&dl=https%3A%2F%2Fm.zeekrlife.com%2Fdownload&z=mxopm2k9&post_res=",
+      "status": 200,
+      "body": ""
+    }
+  ],
+  "cookies": [
+    {
+      "name": "acw_tc",
+      "domain": "m.zeekrlife.com",
+      "value": "3ccdc16f17973397779073861e4e914c31e396a2dd31a55e17c74bdf8b319a"
+    },
+    {
+      "name": "acw_tc",
+      "domain": "api-gw-external.zeekrlife.com",
+      "value": "bfde7325-b4bb-97d1-b29d-73eb6e4452d96b4902d2b2860fd1dbf43506f932025e"
+    },
+    {
+      "name": "_bl_uid",
+      "domain": "m.zeekrlife.com",
+      "value": "b4myvx9Ro0FpsFm7R3zzuLzen0IU"
+    },
+    {
+      "name": "sajssdk_2015_cross_new_user",
+      "domain": ".zeekrlife.com",
+      "value": "1"
+    },
+    {
+      "name": "sensorsdata2015jssdkcross",
+      "domain": ".zeekrlife.com",
+      "value": "%7B%22distinct_id%22%3A%221a279ca667e252-0fa46a7938f589-961075f-376980-1a279ca667f436%22%2C%22first_id%22%3A%22%22%2C%22props%22%3A%7B%22%24latest_traffic_source_type%22%3A%22%E7%9B%B4%E6%8E%A5%E6%B5%81%E9%87%8F%22%2C%22%24latest_search_keyword%22%3A%22%E6%9C%AA%E5%8F%96%E5%88%B0%E5%80%BC_%E7%9B%B4%E6%8E%A5%E6%89%93%E5%BC%80%22%2C%22%24latest_referrer%22%3A%22%22%7D%2C%22identities%22%3A%22eyIkaWRlbnRpdHlfY29va2llX2lkIjoiMWEyNzljYTY2N2UyNTItMGZhNDZhNzkzOGY1ODktOTYxMDc1Zi0zNzY5ODAtMWEyNzljYTY2N2Y0MzYifQ%3D%3D%22%2C%22history_login_id%22%3A%7B%22name%22%3A%22%22%2C%22value%22%3A%22%22%7D%2C%22%24device_id%22%3A%221a279ca667e252-0fa46a7938f589-961075f-376980-1a279ca667f436%22%7D"
+    }
+  ],
+  "dom": null
+}

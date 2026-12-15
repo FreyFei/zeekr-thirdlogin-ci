@@ -1,0 +1,10 @@
+ok: exit=0 (expected 0), output_exists=True (expected True)
+  stderr: 
+cert_mismatch: exit=2 (expected 2), output_exists=False (expected False)
+  stderr: error: 证书不一致: in=de29a434d033c33b766ecd53147a24271d595a9fd2a2c23dde5b418633c8b5b8 out=abababababababababababababababababababababababababababababababab
+v2_false: exit=2 (expected 2), output_exists=False (expected False)
+  stderr: error: 输出 APK 未通过要求的签名方案: v2=false
+expect_sha_mismatch: exit=1 (expected 1), output_exists=False (expected False)
+  stderr: error: SHA-256 不匹配: expected=0000000000000000000000000000000000000000000000000000000000000000 actual=97a6d992811e88b4ae6ec78be9fff932a51fad1081cfea5dadd3f5ed77a7de29
+missing_apksigner: exit=2 (expected 2), output_exists=False (expected False)
+  stderr: error: 找不到 apksigner：请用 --apksigner 指定，或设置环境变量 APKSIGNER，或将其所在 build-tools 目录接入 PATH / ANDROID_HOME

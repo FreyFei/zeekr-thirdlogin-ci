@@ -1,0 +1,547 @@
+name: ZEEKR third-login APK
+
+# 每日 01:17 UTC（北京时间 09:17）自动检查一次；也可在 Actions 页手动触发。
+# 手动触发可覆盖 Walle channel（默认 third）；tag/文件名/artifact 名都会带上 channel。
+on:
+  schedule:
+    - cron: '17 1 * * *'
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: 'Walle channel to write into the APK Signing Block'
+        required: false
+        default: third
+        type: string
+
+# 只需要写 Release；GITHUB_TOKEN 不授其他权限，不依赖任何自定义 secret。
+permissions:
+  contents: write
+
+# 定时与手动触发共用一把锁，避免并发重复上传/改同一个 Release。
+concurrency:
+  group: zeekr-thirdlogin-apk
+  cancel-in-progress: false
+
+env:
+  # schedule 触发时 github.event.inputs.channel 为空，回退到 third。
+  CHANNEL: ${{ github.event.inputs.channel || 'third' }}
+
+jobs:
+  build:
+    name: Resolve, patch, verify and release
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+
+      - name: Resolve latest mobile APK
+        id: resolve
+        timeout-minutes: 15
+        run: |
+          set -euo pipefail
+          if node reports/ci/resolve-download.mjs; then
+            echo "Resolved via the zero-dependency signed appVersion API."
+          else
+            echo "::warning::Direct appVersion resolver failed; falling back to Playwright page interception."
+            npm install --no-save --no-package-lock playwright@1.66.0
+            ./node_modules/.bin/playwright install --with-deps chromium
+            node reports/ci/resolve-download-playwright.mjs
+          fi
+
+      - name: Validate resolved version, URL and app id
+        id: resolved
+        env:
+          RAW_VERSION: ${{ steps.resolve.outputs.apk_version }}
+          RAW_URL: ${{ steps.resolve.outputs.apk_url }}
+          RAW_APP_ID: ${{ steps.resolve.outputs.app_id }}
+        run: |
+          set -euo pipefail
+          version="${RAW_VERSION:-}"
+          url="${RAW_URL:-}"
+          app_id="${RAW_APP_ID:-}"
+
+          # 任何字段含 CR/LF 都直接失败：GitHub output 是逐行解析的，不能靠 echo 去“清洗”。
+          if [[ "$version$url$app_id" == *$'\n'* || "$version$url$app_id" == *$'\r'* ]]; then
+            echo "::error::Resolver output contains CR/LF"
+            exit 1
+          fi
+
+          # 只接受极氪 OSS 官方前缀 + 以 .apk 结尾（不接受 query/其他主机）。
+          if ! [[ "$url" =~ ^https://zeekrlife-oss\.zeekrlife\.com/[A-Za-z0-9._~/%+@=,!-]+\.apk$ ]]; then
+            echo "::error::Unexpected APK URL (require https://zeekrlife-oss.zeekrlife.com/...apk): '${url}'"
+            exit 1
+          fi
+
+          # Playwright 的“点击 APK 请求”兜底没有响应体，版本号从官方 URL 文件名恢复。
+          if [ "$version" = "unknown" ]; then
+            version="$(printf '%s\n' "$url" | sed -nE 's#^https://zeekrlife-oss\.zeekrlife\.com/.*/com\.zeekrlife\.mobile-zeekrlife-release-v\.([0-9]+(\.[0-9]+){1,3})-[0-9]+-[0-9]+\.apk$#\1#p' | head -n 1)"
+            echo "::notice::Fallback path returned no version; derived ${version} from the APK filename."
+          fi
+
+          if ! [[ "$version" =~ ^[0-9]+(\.[0-9]+){1,3}([._-][0-9A-Za-z]+)*$ ]]; then
+            echo "::error::Unexpected app version: '${version}'"
+            exit 1
+          fi
+
+          if ! [[ "$app_id" =~ ^[0-9A-Za-z._-]{1,32}$ ]]; then
+            echo "::error::Unexpected app_id (allowed [0-9A-Za-z._-]{1,32}): '${app_id}'"
+            exit 1
+          fi
+
+          # 三个值均已通过单行白名单；逐行写入，保持 resolve-download.mjs 的三行输出契约。
+          printf 'version=%s\nurl=%s\napp_id=%s\n' "$version" "$url" "$app_id" >> "$GITHUB_OUTPUT"
+          echo "Resolved version=${version} app_id=${app_id} url=${url}"
+
+      - name: Compute release identity and check previous release
+        id: meta
+        env:
+          VERSION: ${{ steps.resolved.outputs.version }}
+          APK_URL: ${{ steps.resolved.outputs.url }}
+          APP_ID: ${{ steps.resolved.outputs.app_id }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          channel="${CHANNEL}"
+          if ! [[ "$channel" =~ ^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$ ]]; then
+            echo "::error::Invalid channel '${channel}' (allowed: ^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$)"
+            exit 1
+          fi
+
+          # 防御性二次校验：不信任上游 step 的输出，避免被污染的 GITHUB_OUTPUT 进入 API/文件名。
+          if [[ "$VERSION$APK_URL$APP_ID" == *$'\n'* || "$VERSION$APK_URL$APP_ID" == *$'\r'* ]]; then
+            echo "::error::Resolver fields passed to meta contain CR/LF"
+            exit 1
+          fi
+          if ! [[ "$VERSION" =~ ^[0-9]+(\.[0-9]+){1,3}([._-][0-9A-Za-z]+)*$ ]]; then
+            echo "::error::Invalid version in meta: '${VERSION}'"
+            exit 1
+          fi
+          if ! [[ "$APK_URL" =~ ^https://zeekrlife-oss\.zeekrlife\.com/[A-Za-z0-9._~/%+@=,!-]+\.apk$ ]]; then
+            echo "::error::Invalid APK URL in meta: '${APK_URL}'"
+            exit 1
+          fi
+          if ! [[ "$APP_ID" =~ ^[0-9A-Za-z._-]{1,32}$ ]]; then
+            echo "::error::Invalid app_id in meta: '${APP_ID}'"
+            exit 1
+          fi
+
+          tag="v${VERSION}-${channel}"
+          asset_name="com.zeekrlife.mobile-${VERSION}-official-channel-${channel}.apk"
+          artifact_name="zeekr-${VERSION}-${channel}-apk"
+
+          release_json="$(mktemp)"
+          api_url="https://api.github.com/repos/${GITHUB_REPOSITORY}/releases/tags/${tag}"
+          http_code="$(curl -sS -o "$release_json" -w '%{http_code}' \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "$api_url")"
+
+          skip="false"
+          skip_reason=""
+          case "$http_code" in
+            200)
+              draft="$(jq -r '.draft // false' "$release_json")"
+              has_asset="$(jq -r --arg name "$asset_name" '([.assets[]? | select(.name == $name and (.state // "uploaded") == "uploaded" and (.size // 0) > 104857600)] | length) > 0' "$release_json")"
+              if [ "$draft" = "false" ] && [ "$has_asset" = "true" ]; then
+                skip="true"
+                skip_reason="published release ${tag} already contains uploaded ${asset_name}"
+              else
+                skip_reason="existing release ${tag} is draft or lacks a complete ${asset_name}; rebuilding"
+              fi
+              ;;
+            404)
+              skip_reason="no release for ${tag}"
+              ;;
+            *)
+              echo "::error::GitHub Releases API returned HTTP ${http_code}"
+              cat "$release_json" >&2
+              exit 1
+              ;;
+          esac
+
+          {
+            echo "version=${VERSION}"
+            echo "channel=${channel}"
+            echo "url=${APK_URL}"
+            echo "app_id=${APP_ID:-}"
+            echo "tag=${tag}"
+            echo "asset_name=${asset_name}"
+            echo "artifact_name=${artifact_name}"
+            echo "skip=${skip}"
+            echo "skip_reason=${skip_reason}"
+          } >> "$GITHUB_OUTPUT"
+
+          echo "version=${VERSION} channel=${channel} tag=${tag}"
+          echo "asset=${asset_name} artifact=${artifact_name}"
+          echo "skip=${skip} (${skip_reason})"
+          if [ "$skip" = "true" ]; then
+            echo "Version/channel already published; skipping download, patch and upload."
+          fi
+
+      - name: Download official APK
+        id: download
+        if: success() && steps.meta.outputs.skip != 'true'
+        timeout-minutes: 30
+        env:
+          VERSION: ${{ steps.meta.outputs.version }}
+          APK_URL: ${{ steps.meta.outputs.url }}
+        run: |
+          set -euo pipefail
+          mkdir -p work
+          rm -rf work/*
+          apk="work/official.apk"
+          ua="Mozilla/5.0 (Linux; Android 14; V2364A) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36"
+
+          free_bytes="$(df -B1 --output=avail work | awk 'NR==2 {print $1}')"
+          min_free=$((3 * 1024 * 1024 * 1024))
+          echo "Runner free space at work/: ${free_bytes} bytes"
+          if [ "$free_bytes" -lt "$min_free" ]; then
+            echo "::error::Insufficient disk space: free=${free_bytes}, need at least ${min_free}"
+            exit 1
+          fi
+
+          headers="work/apk-headers.txt"
+          if ! curl -fsSIL --connect-timeout 30 --max-time 120 -A "$ua" -o "$headers" "$APK_URL"; then
+            echo "::warning::HEAD request failed; continuing with the generic 3 GiB disk guard."
+            : > "$headers"
+          fi
+          content_length="$(tr -d '\r' < "$headers" | awk 'tolower($1) == "content-length:" {v=$2} END {print v}')"
+          if [ -n "$content_length" ] && ! [[ "$content_length" =~ ^[0-9]+$ ]]; then
+            echo "::error::Invalid Content-Length: '${content_length}'"
+            exit 1
+          fi
+          if [ -n "$content_length" ]; then
+            need_bytes=$((content_length * 2 + 512 * 1024 * 1024))
+            echo "Content-Length=${content_length}; official+patched need ~${need_bytes} bytes"
+            if [ "$free_bytes" -lt "$need_bytes" ]; then
+              echo "::error::Insufficient disk for original+patched APK: free=${free_bytes}, need=${need_bytes}"
+              exit 1
+            fi
+          else
+            echo "::warning::Content-Length unavailable; final size will be checked against >=100 MiB only."
+          fi
+
+          : > "$apk"
+          downloaded="false"
+          for attempt in 1 2 3 4 5; do
+            current_size="$(stat -c %s "$apk")"
+            echo "Download attempt ${attempt}/5 (already have ${current_size} bytes)"
+            args=(-fL --connect-timeout 30 --max-time 1200 --speed-limit 10240 --speed-time 60 -A "$ua" -o "$apk")
+            if [ "$current_size" -gt 0 ]; then
+              args+=(-C -)
+            fi
+            set +e
+            curl "${args[@]}" "$APK_URL"
+            rc=$?
+            set -e
+            size="$(stat -c %s "$apk")"
+            if [ "$rc" -eq 0 ]; then
+              downloaded="true"
+              break
+            fi
+            echo "::warning::curl exited ${rc} after downloading ${size} bytes"
+            if [ -n "$content_length" ] && [ "$size" = "$content_length" ]; then
+              downloaded="true"
+              break
+            fi
+            sleep $((attempt * 5))
+          done
+          if [ "$downloaded" != "true" ]; then
+            echo "::error::APK download failed after retries"
+            exit 1
+          fi
+
+          size="$(stat -c %s "$apk")"
+          if [ -n "$content_length" ] && [ "$size" != "$content_length" ]; then
+            echo "::error::APK size mismatch: downloaded=${size}, Content-Length=${content_length}"
+            exit 1
+          fi
+          if [ "$size" -lt $((100 * 1024 * 1024)) ]; then
+            echo "::error::Downloaded APK is unexpectedly small: ${size} bytes"
+            exit 1
+          fi
+
+          official_sha="$(sha256sum "$apk" | awk '{print $1}')"
+          {
+            echo "official_sha256=${official_sha}"
+            echo "size=${size}"
+            echo "content_length=${content_length:-}"
+          } >> "$GITHUB_OUTPUT"
+          echo "Downloaded ${size} bytes; upstream SHA-256=${official_sha}"
+
+      - name: Patch Walle channel and verify signatures
+        id: patch
+        if: success() && steps.meta.outputs.skip != 'true'
+        timeout-minutes: 20
+        env:
+          VERSION: ${{ steps.meta.outputs.version }}
+          CHANNEL: ${{ steps.meta.outputs.channel }}
+          ASSET_NAME: ${{ steps.meta.outputs.asset_name }}
+          APK_URL: ${{ steps.meta.outputs.url }}
+          OFFICIAL_SHA256: ${{ steps.download.outputs.official_sha256 }}
+          OFFICIAL_SIZE: ${{ steps.download.outputs.size }}
+          # 官方签名证书 SHA-256 可信锚点；官方换签名时按 README.md「证书锚点维护」显式更新。
+          OFFICIAL_CERT_SHA256: de29a434d033c33b766ecd53147a24271d595a9fd2a2c23dde5b418633c8b5b8
+        run: |
+          set -euo pipefail
+          sdk_root="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          find_apksigner() {
+            find "$sdk_root/build-tools" -mindepth 2 -maxdepth 2 -name apksigner 2>/dev/null | sort -V | tail -n 1 || true
+          }
+          apksigner="$(find_apksigner)"
+          if [ -z "$apksigner" ]; then
+            echo "::warning::apksigner not found under ${sdk_root}; installing Android build-tools;35.0.0"
+            sdkmanager="$(command -v sdkmanager || true)"
+            if [ -z "$sdkmanager" ] && [ -x "$sdk_root/cmdline-tools/latest/bin/sdkmanager" ]; then
+              sdkmanager="$sdk_root/cmdline-tools/latest/bin/sdkmanager"
+            fi
+            if [ -z "$sdkmanager" ]; then
+              echo "::error::Android SDK sdkmanager not found"
+              exit 1
+            fi
+            yes | "$sdkmanager" --licenses >/dev/null 2>&1 || true
+            "$sdkmanager" "build-tools;35.0.0" >/dev/null
+            apksigner="$(find_apksigner)"
+          fi
+          if [ -z "$apksigner" ] || [ ! -x "$apksigner" ]; then
+            echo "::error::No executable apksigner found under ${sdk_root}/build-tools"
+            exit 1
+          fi
+
+          apksigner_version="$("$apksigner" --version 2>&1 | head -n 1)"
+          echo "Using apksigner: ${apksigner} (${apksigner_version})"
+          java -version 2>&1 | head -n 1 || true
+
+          patched="work/${ASSET_NAME}"
+          python3 tools/patch_channel.py work/official.apk \
+            -o "$patched" \
+            --channel "$CHANNEL" \
+            --verify \
+            --apksigner "$apksigner" \
+            --json > work/patch-result.json
+
+          # 独立再跑一次 apksigner（--verify 已调用过一次；这里保留完整输出证据）。
+          "$apksigner" verify --verbose --print-certs "$patched" > work/apksigner-verify.txt
+          patched_sha="$(sha256sum "$patched" | awk '{print $1}')"
+
+          PATCHED_PATH="$patched" PATCHED_SHA="$patched_sha" APKSIGNER_VERSION="$apksigner_version" \
+            python3 - <<'PY'
+          import json
+          import os
+          import re
+
+          with open("work/patch-result.json", encoding="utf-8") as fh:
+              result = json.load(fh)
+
+          path = os.environ["PATCHED_PATH"]
+          sha = os.environ["PATCHED_SHA"].lower()
+          size = os.path.getsize(path)
+          if result.get("output_sha256", "").lower() != sha:
+              raise SystemExit(f"patch output SHA-256 mismatch: json={result.get('output_sha256')} actual={sha}")
+          if result.get("output_size") != size:
+              raise SystemExit(f"patch output size mismatch: json={result.get('output_size')} actual={size}")
+          if result.get("channel") != os.environ["CHANNEL"]:
+              raise SystemExit(f"channel mismatch: {result.get('channel')} != {os.environ['CHANNEL']}")
+
+          verification = result.get("verification") or {}
+          if verification.get("cert_same") is not True:
+              raise SystemExit("apksigner reports input/output certificate mismatch")
+          for side in ("input", "output"):
+              facts = verification.get(side) or {}
+              if facts.get("v2") is not True or facts.get("v3") is not True:
+                  raise SystemExit(
+                      f"apksigner {side} verification is not v2+v3: v2={facts.get('v2')} v3={facts.get('v3')}"
+                  )
+          out_certs = sorted((verification.get("output") or {}).get("cert_sha256") or [])
+          in_certs = sorted((verification.get("input") or {}).get("cert_sha256") or [])
+          if not out_certs or out_certs != in_certs:
+              raise SystemExit("apksigner certificate SHA-256 set is empty or differs")
+
+          # 官方证书锚点：自签/换证即使 input 与 output 一致也拒绝。
+          expected_cert = os.environ.get("OFFICIAL_CERT_SHA256", "").strip().lower()
+          if re.fullmatch(r"[0-9a-f]{64}", expected_cert) is None:
+              raise SystemExit("OFFICIAL_CERT_SHA256 anchor must be 64 lowercase hex chars")
+          if set(in_certs) != {expected_cert} or set(out_certs) != {expected_cert}:
+              raise SystemExit(
+                  "official certificate anchor mismatch: expected=" + expected_cert
+                  + " input=" + ",".join(in_certs) + " output=" + ",".join(out_certs)
+              )
+
+          # 独立解析 apksigner --print-certs 的文本，避免只信任 patch JSON。
+          with open("work/apksigner-verify.txt", encoding="utf-8", errors="replace") as fh:
+              verify_text = fh.read()
+          standalone_certs = sorted({c.lower() for c in re.findall(
+              r"Signer #\d+ certificate SHA-256 digest:\s*([0-9a-fA-F]{64})", verify_text
+          )})
+          if standalone_certs != [expected_cert]:
+              raise SystemExit(
+                  "standalone apksigner certificate anchor mismatch: expected=" + expected_cert
+                  + " got=" + (",".join(standalone_certs) or "none")
+              )
+
+          def one_line(value):
+              return re.sub(r"[\r\n]+", " ", str(value))
+
+          old_channel = one_line(result.get("old_channel", ""))
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"sha256={sha}\n")
+              out.write(f"size={size}\n")
+              out.write(f"old_channel={old_channel}\n")
+              out.write(f"cert_sha256={','.join(out_certs)}\n")
+              out.write(f"apksigner_version={one_line(os.environ['APKSIGNER_VERSION'])}\n")
+              out.write("verify_summary=v2=true,v3=true,cert_same=true,cert_anchor=matched\n")
+
+          print(f"patched size={size} sha256={sha}")
+          print(f"walle channel: {old_channel} -> {os.environ['CHANNEL']}")
+          print(f"apksigner: v2=true v3=true cert_same=true cert_anchor=matched cert={','.join(out_certs)}")
+          PY
+
+          printf '%s  %s\n' "$patched_sha" "$ASSET_NAME" > work/SHA256SUMS.txt
+          rm -f work/official.apk
+
+      - name: Prepare release notes
+        if: success() && steps.meta.outputs.skip != 'true'
+        env:
+          VERSION: ${{ steps.meta.outputs.version }}
+          CHANNEL: ${{ steps.meta.outputs.channel }}
+          URL: ${{ steps.meta.outputs.url }}
+          ASSET_NAME: ${{ steps.meta.outputs.asset_name }}
+          ARTIFACT_NAME: ${{ steps.meta.outputs.artifact_name }}
+          OFFICIAL_SHA256: ${{ steps.download.outputs.official_sha256 }}
+          OFFICIAL_SIZE: ${{ steps.download.outputs.size }}
+          PATCHED_SHA256: ${{ steps.patch.outputs.sha256 }}
+          PATCHED_SIZE: ${{ steps.patch.outputs.size }}
+          OLD_CHANNEL: ${{ steps.patch.outputs.old_channel }}
+          CERT_SHA256: ${{ steps.patch.outputs.cert_sha256 }}
+          APKSIGNER_VERSION: ${{ steps.patch.outputs.apksigner_version }}
+        run: |
+          python3 - <<'PY'
+          import os
+
+          e = os.environ
+          notes = (
+              f"# 极氪 App {e['VERSION']}（Walle channel={e['CHANNEL']}）\n\n"
+              "由 GitHub Actions 从极氪移动端下载页接口自动获取官方 APK，并仅改写 APK Signing Block 内的 Walle channel。"
+              "未改签名证书、未重签。\n\n"
+              "## 产物\n\n"
+              f"- 文件：`{e['ASSET_NAME']}`\n"
+              f"- 版本：`{e['VERSION']}`\n"
+              f"- Walle channel：`{e['OLD_CHANNEL']}` -> `{e['CHANNEL']}`\n"
+              f"- 大小：`{e['PATCHED_SIZE']}` bytes\n"
+              f"- SHA-256：`{e['PATCHED_SHA256']}`\n\n"
+              "## 上游\n\n"
+              "- 下载页：https://m.zeekrlife.com/download\n"
+              f"- 官方 APK URL：{e['URL']}\n"
+              f"- 官方 APK 大小：`{e['OFFICIAL_SIZE']}` bytes\n"
+              f"- 官方 APK SHA-256：`{e['OFFICIAL_SHA256']}`\n\n"
+              "## 验证\n\n"
+              "- `apksigner verify --verbose --print-certs`：v2=true、v3=true；输入/输出证书一致且匹配官方证书锚点\n"
+              f"- 证书 SHA-256：`{e['CERT_SHA256']}`\n"
+              f"- apksigner：`{e['APKSIGNER_VERSION']}`\n"
+              f"- Artifact：`{e['ARTIFACT_NAME']}`\n"
+          )
+          with open("work/release-notes.md", "w", encoding="utf-8") as fh:
+              fh.write(notes)
+          print(notes)
+          PY
+
+      - name: Validate artifact inputs
+        id: artifact_files
+        if: success() && steps.meta.outputs.skip != 'true'
+        env:
+          ASSET_NAME: ${{ steps.meta.outputs.asset_name }}
+        run: |
+          set -euo pipefail
+          for file in "work/${ASSET_NAME}" work/SHA256SUMS.txt work/patch-result.json work/apksigner-verify.txt work/release-notes.md; do
+            if [ ! -s "$file" ]; then
+              echo "::error::Missing or empty artifact input: ${file}"
+              exit 1
+            fi
+            stat -c '%s %n' "$file"
+          done
+          echo "All five artifact inputs exist and are non-empty."
+
+      - name: Upload workflow artifact
+        id: upload
+        if: success() && steps.meta.outputs.skip != 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ steps.meta.outputs.artifact_name }}
+          path: |
+            work/${{ steps.meta.outputs.asset_name }}
+            work/SHA256SUMS.txt
+            work/patch-result.json
+            work/apksigner-verify.txt
+            work/release-notes.md
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+          overwrite: true
+
+      - name: Create or update GitHub Release
+        id: release
+        if: success() && steps.meta.outputs.skip != 'true'
+        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
+        with:
+          token: ${{ github.token }}
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: ZEEKR ${{ steps.meta.outputs.version }} (${{ steps.meta.outputs.channel }})
+          body_path: work/release-notes.md
+          target_commitish: ${{ github.sha }}
+          files: |
+            work/${{ steps.meta.outputs.asset_name }}
+            work/SHA256SUMS.txt
+          fail_on_unmatched_files: true
+          overwrite_files: true
+          draft: false
+          prerelease: false
+          make_latest: ${{ steps.meta.outputs.channel == 'third' && 'true' || 'false' }}
+
+      - name: Print run summary
+        if: always()
+        env:
+          VERSION: ${{ steps.meta.outputs.version || steps.resolved.outputs.version }}
+          CHANNEL: ${{ github.event.inputs.channel || 'third' }}
+          URL: ${{ steps.meta.outputs.url || steps.resolved.outputs.url }}
+          TAG: ${{ steps.meta.outputs.tag }}
+          SKIP: ${{ steps.meta.outputs.skip }}
+          SKIP_REASON: ${{ steps.meta.outputs.skip_reason }}
+          SHA256: ${{ steps.patch.outputs.sha256 }}
+          SIZE: ${{ steps.patch.outputs.size }}
+          VERIFY: ${{ steps.patch.outputs.verify_summary }}
+          RESOLVE_OUTCOME: ${{ steps.resolve.outcome }}
+          META_OUTCOME: ${{ steps.meta.outcome }}
+          PATCH_OUTCOME: ${{ steps.patch.outcome }}
+          ARTIFACT_FILES_OUTCOME: ${{ steps.artifact_files.outcome }}
+          UPLOAD_OUTCOME: ${{ steps.upload.outcome }}
+          RELEASE_OUTCOME: ${{ steps.release.outcome }}
+        run: |
+          {
+            echo "## ZEEKR third-login APK"
+            echo ""
+            echo "| 项目 | 值 |"
+            echo "|---|---|"
+            echo "| resolve | ${RESOLVE_OUTCOME:-not-run} |"
+            echo "| meta | ${META_OUTCOME:-not-run} |"
+            echo "| channel | \`${CHANNEL}\` |"
+            echo "| version | \`${VERSION:-unknown}\` |"
+            echo "| APK URL | ${URL:-n/a} |"
+            echo "| tag | \`${TAG:-n/a}\` |"
+            echo "| skip | ${SKIP:-false} — ${SKIP_REASON:-n/a} |"
+            echo "| patch | ${PATCH_OUTCOME:-not-run} |"
+            echo "| artifact files | ${ARTIFACT_FILES_OUTCOME:-not-run} |"
+            echo "| APK SHA-256 | \`${SHA256:-n/a}\` |"
+            echo "| APK bytes | ${SIZE:-n/a} |"
+            echo "| apksigner | ${VERIFY:-not-run} |"
+            echo "| artifact | ${UPLOAD_OUTCOME:-not-run} |"
+            echo "| release | ${RELEASE_OUTCOME:-not-run} |"
+          } | tee -a "$GITHUB_STEP_SUMMARY"

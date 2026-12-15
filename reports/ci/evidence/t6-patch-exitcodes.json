@@ -1,0 +1,57 @@
+[
+  {
+    "case": "ok",
+    "stub_mode": "ok",
+    "expect_sha256": null,
+    "exit_code": 0,
+    "expected_exit": 0,
+    "output_exists": true,
+    "expected_output_exists": true,
+    "stdout": "{\n  \"input\": \"D:\\\\Users\\\\Documents\\\\deepseek-harness\\\\default-workspace\\\\out\\\\t1-evidence\\\\apk-5.1.3.apk\",\n  \"output\": \"C:\\\\Users\\\\Administrator\\\\AppData\\\\Local\\\\Temp\\\\t6-patch-exit-7m0tm7xa\\\\t6-patched-ok.apk\",\n  \"channel\": \"third\",\n  \"old_channel\": \"zeekrlife\",\n  \"changed\": true,\n  \"delta\": -4,\n  \"input_size\": 631428950,\n  \"output_size\": 631428946,\n  \"signing_block\": {\n    \"start\": 630382592,\n    \"size\": 4088,\n    \"total\": 4096,\n    \"cd_offset\": 630386688,\n    \"eocd_offset\": 631428928,\n    \"pairs\": [\n      {\n        \"id\": \"0x7109871a\",\n        \"name\": \"v2 signature\",\n        \"value_len\": 1531,\n        \"pair_len\": 1543\n      },\n      {\n        \"id\": \"0xf05368c0\",\n        \"name\": \"v3 signature\",\n        \"value_len\": 1531,\n        \"pair_len\": 1543\n      },\n      {\n        \"id\": \"0x71777777\",\n        \"name\": \"Walle channel\",\n        \"value_len\": 23,\n        \"pair_len\": 35\n      },\n      {\n        \"id\": \"0x42726577\",\n        \"name\": \"padding\",\n        \"value_len\": 931,\n        \"pair_len\": 943\n      }\n    ],\n    \"new_size\": 4084,\n    \"new_total\": 4092,\n    \"new_cd_offset\": 630386684,\n    \"new_eocd_offset\": 631428924\n  },\n  \"walle\": {\n    \"pair_offset\": 630385686,\n    \"old_value_len\": 23,\n    \"old_value\": \"{\\\"channel\\\":\\\"zeekrlife\\\"}\",\n    \"new_value_len\": 19,\n    \"new_value\": \"{\\\"channel\\\":\\\"third\\\"}\"\n  },\n  \"verification\": {\n    \"apksigner\": \"C:\\\\Users\\\\Administrator\\\\AppData\\\\Local\\\\Temp\\\\t6-patch-exit-7m0tm7xa\\\\stub_apksigner.cmd\",\n    \"required_schemes\": [\n      \"v2\",\n      \"v3\"\n    ],\n    \"input\": {\n      \"returncode\": 0,\n      \"v1\": false,\n      \"v2\": true,\n      \"v3\": true,\n      \"v3_1\": false,\n      \"cert_sha256\": [\n        \"de29a434d033c33b766ecd53147a24271d595a9fd2a2c23dde5b418633c8b5b8\"\n      ],\n      \"verified\": true\n    },\n    \"output\": {\n      \"returncode\": 0,\n      \"v1\": false,\n      \"v2\": true,\n      \"v3\": true,\n      \"v3_1\": false,\n      \"cert_sha256\": [\n        \"de29a434d033c33b766ecd53147a24271d595a9fd2a2c23dde5b418633c8b5b8\"\n      ],\n      \"verified\": true\n    },\n    \"cert_same\": true\n  },\n  \"noop\": false,\n  \"output_sha256\": \"97a6d992811e88b4ae6ec78be9fff932a51fad1081cfea5dadd3f5ed77a7de29\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "case": "cert_mismatch",
+    "stub_mode": "cert_mismatch",
+    "expect_sha256": null,
+    "exit_code": 2,
+    "expected_exit": 2,
+    "output_exists": false,
+    "expected_output_exists": false,
+    "stdout": "",
+    "stderr": "error: 证书不一致: in=de29a434d033c33b766ecd53147a24271d595a9fd2a2c23dde5b418633c8b5b8 out=abababababababababababababababababababababababababababababababab\n"
+  },
+  {
+    "case": "v2_false",
+    "stub_mode": "v2_false",
+    "expect_sha256": null,
+    "exit_code": 2,
+    "expected_exit": 2,
+    "output_exists": false,
+    "expected_output_exists": false,
+    "stdout": "",
+    "stderr": "error: 输出 APK 未通过要求的签名方案: v2=false\n"
+  },
+  {
+    "case": "expect_sha_mismatch",
+    "stub_mode": "ok",
+    "expect_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "exit_code": 1,
+    "expected_exit": 1,
+    "output_exists": false,
+    "expected_output_exists": false,
+    "stdout": "",
+    "stderr": "error: SHA-256 不匹配: expected=0000000000000000000000000000000000000000000000000000000000000000 actual=97a6d992811e88b4ae6ec78be9fff932a51fad1081cfea5dadd3f5ed77a7de29\n"
+  },
+  {
+    "case": "missing_apksigner",
+    "stub_mode": "ok",
+    "expect_sha256": null,
+    "exit_code": 2,
+    "expected_exit": 2,
+    "output_exists": false,
+    "expected_output_exists": false,
+    "stdout": "",
+    "stderr": "error: 找不到 apksigner：请用 --apksigner 指定，或设置环境变量 APKSIGNER，或将其所在 build-tools 目录接入 PATH / ANDROID_HOME\n"
+  }
+]
